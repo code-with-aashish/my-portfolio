@@ -1,0 +1,136 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body{
+    height:100vh;
+    background: linear-gradient(135deg,#ffd6e0,#ffeaf2);
+}
+
+.container{
+    display:flex;
+    height:100vh;
+}
+
+/* LEFT SIDE */
+.left{
+    width:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.login-card{
+    background: rgba(255,255,255,0.6);
+    backdrop-filter: blur(15px);
+    padding:40px;
+    width:350px;
+    border-radius:20px;
+    box-shadow:0 20px 40px rgba(0,0,0,0.1);
+    text-align:center;
+}
+
+.login-card h2{
+    margin-bottom:25px;
+    color:#b03060;
+}
+
+.login-card input{
+    width:100%;
+    padding:15px;
+    margin:10px 0;
+    border:none;
+    border-radius:10px;
+    background:#fff;
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.login-card button{
+    width:100%;
+    padding:15px;
+    margin-top:15px;
+    border:none;
+    border-radius:30px;
+    background:linear-gradient(to right,#ff758c,#ff7eb3);
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.login-card button:hover{
+    transform:scale(1.05);
+}
+
+/* RIGHT SIDE */
+.right{
+    width:50%;
+    text-align:center;
+    padding-top:60px;
+}
+
+.right h1{
+    font-size:36px;
+    color:#8b2f4f;
+    margin-bottom:40px;
+}
+
+/* 3D Carousel */
+.scene{
+    width:300px;
+    height:300px;
+    margin:0 auto;
+    perspective:1200px;
+}
+
+.carousel{
+    width:100%;
+    height:100%;
+    position:relative;
+    transform-style:preserve-3d;
+    animation:rotate 20s linear infinite;
+}
+
+.carousel span{
+    position:absolute;
+    width:220px;
+    height:220px;
+    top:40px;
+    left:40px;
+    transform:rotateY(calc(var(--i)*90deg)) translateZ(300px);
+}
+
+.carousel span img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    border-radius:20px;
+    box-shadow:0 15px 35px rgba(0,0,0,0.2);
+}
+
+/* rotation animation */
+@keyframes rotate{
+    from{transform:rotateY(0deg);}
+    to{transform:rotateY(360deg);}
+}
+
+.right p{
+    margin-top:50px;
+    font-size:20px;
+    color:#5a2a3b;
+}
+
+/* Responsive */
+@media(max-width:900px){
+    .container{
+        flex-direction:column;
+    }
+    .left,.right{
+        width:100%;
+        height:auto;
+        padding:40px 0;
+    }
+}
